@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <title>ScanBarcode Pro | Pemindai Barcode #1 di Indonesia 2026 - Gratis & Terpercaya</title>
+    <meta name="description" content="ScanBarcode Pro adalah pemindai barcode #1 di Indonesia. Scan QR code & barcode online gratis. Live camera scanner, generator QR, 50+ format. 100% privat.">
+    <meta name="keywords" content="scanbarcode pro, scanbarcode, pemindai barcode, scan barcode online, barcode scanner, scan qr code, pemindai qr">
+    <meta name="author" content="ScanBarcode Pro Indonesia">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2563eb">
+    
+    <meta property="og:title" content="ScanBarcode Pro | Pemindai Barcode #1 di Indonesia 2026">
+    <meta property="og:description" content="ScanBarcode - Pemindai barcode #1 di Indonesia. Gratis, cepat, 100% privat.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root{
+            --bg:#f8fafc;--text:#1e293b;--card:#ffffff;--border:#e5e7eb;
+            --primary:#2563eb;--secondary:#7c3aed;--hover:#eff6ff;--accent:#f97316;
+            --footer-bg:#1e293b;--footer-text:#cbd5e1;--footer-link:#94a3b8;--footer-border:#334155
+        }
+        .dark{
+            --bg:#0f172a;--text:#e2e8f0;--card:#1e293b;--border:#334155;
+            --hover:#1e3a5f;--footer-bg:#0c1222;--footer-text:#cbd5e1;--footer-link:#94a3b8;--footer-border:#1e293b
+        }
+        
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:all 0.3s;line-height:1.7;display:flex;flex-direction:column}
+        
+        .navbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:0;z-index:100}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:62px}
+        .logo{display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;color:var(--text)}
+        .logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700}
+        .logo-text{font-size:18px;font-weight:800}.logo-text span{color:#2563eb}
+        .logo-sub{font-size:8px;color:#9ca3af;letter-spacing:1px;margin-top:-2px}
+        .nav-links{display:flex;gap:2px;list-style:none}
+        .nav-links a{padding:7px 12px;border-radius:7px;text-decoration:none;color:var(--text);font-size:13px;font-weight:500;transition:all 0.2s;white-space:nowrap}
+        .nav-links a:hover{background:var(--hover);color:#2563eb}
+        .menu-btn{width:38px;height:38px;border-radius:8px;border:none;background:transparent;cursor:pointer;font-size:22px;display:none;align-items:center;justify-content:center;color:var(--text)}
+        .theme-btn{width:38px;height:38px;border-radius:50%;border:none;background:transparent;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+        
+        .main-content{flex:1;max-width:1200px;margin:0 auto;padding:28px 20px 50px;width:100%}
+        .page-section{display:none}.page-section.active{display:block;animation:fadeIn 0.4s}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        
+        .hero{text-align:center;padding:50px 0 40px}
+        .hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.15;margin-bottom:14px;background:linear-gradient(135deg,#2563eb,#7c3aed,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero .subtitle{font-size:16px;color:#6b7280;max-width:650px;margin:0 auto 24px;line-height:1.7}
+        
+        .btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:none;text-decoration:none;transition:all 0.25s;text-align:center}
+        .btn-primary{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+        .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 25px rgba(37,99,235,0.3)}
+        .btn-outline{background:var(--card);border:2px solid var(--border);color:var(--text)}.btn-outline:hover{border-color:#2563eb}
+        .btn-success{background:#10b981;color:#fff}.btn-danger{background:#ef4444;color:#fff}.btn-dark{background:#374151;color:#fff}
+        .btn-sm{padding:6px 12px;font-size:12px;border-radius:6px}
+        .btn-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:2px solid var(--border);background:var(--card);color:var(--text);transition:all 0.2s}
+        .btn-icon:hover{background:var(--hover)}.btn-icon.active{background:#f59e0b;color:#fff;border-color:#f59e0b}
+        
+        .card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(0,0,0,0.04);border:1px solid var(--border);transition:all 0.25s}
+        .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+        
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+        .stat-card{background:var(--card);border-radius:14px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.04);border:1px solid var(--border)}
+        .stat-number{font-size:32px;font-weight:900}.stat-label{color:#6b7280;font-size:12px;margin-top:2px}
+        
+        .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+        .scanner-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+        .gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+        
+        .scanner-wrapper{max-width:450px;margin:0 auto}
+        .scanner-box{position:relative;width:100%;aspect-ratio:1/1;max-height:450px;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 20px 45px rgba(0,0,0,0.25);margin-bottom:12px}
+        .scanner-box #reader{width:100%;height:100%;position:absolute;inset:0;z-index:1}
+        .scanner-box #reader video{width:100%;height:100%;object-fit:cover}
+        .scan-overlay{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center}
+        .scan-frame{width:60%;height:60%;border:2px solid rgba(255,255,255,0.5);border-radius:14px;position:relative}
+        .scan-frame::before{content:'';position:absolute;top:-2px;left:-2px;width:24px;height:24px;border:3px solid #3b82f6;border-width:3px 0 0 3px;border-radius:3px 0 0 0}
+        .scan-frame::after{content:'';position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border:3px solid #3b82f6;border-width:0 3px 3px 0;border-radius:0 0 3px 0}
+        .scan-line-anim{position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,#3b82f6,#8b5cf6,#3b82f6,transparent);z-index:3;border-radius:50%;box-shadow:0 0 15px #3b82f6;animation:scanLine 2s infinite}
+        @keyframes scanLine{0%,100%{top:18%}50%{top:82%}}
+        .scanner-controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+        
+        .blog-card{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--border);transition:all 0.25s;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+        .blog-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,0.08)}
+        .blog-img{height:180px;display:flex;align-items:flex-end;padding:16px;color:#fff;font-weight:700;font-size:16px;position:relative;overflow:hidden;line-height:1.3}
+        .blog-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,0.7))}
+        .blog-img span{position:relative;z-index:1}
+        .blog-info{padding:14px}.blog-cat{font-size:10px;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px}
+        .blog-title{font-size:15px;font-weight:700;margin:4px 0;line-height:1.3;color:var(--text)}
+        .blog-excerpt{font-size:12px;color:#6b7280;margin-top:4px;line-height:1.5}
+        .blog-date{font-size:11px;color:#9ca3af;margin-top:6px}
+        
+        .mobile-menu{background:var(--card);border-top:1px solid var(--border);padding:6px;display:none}
+        .mobile-menu.open{display:block}
+        .mobile-menu a{display:block;padding:11px 14px;font-weight:500;text-decoration:none;color:var(--text);border-radius:7px;font-size:14px}
+        
+        .result-box{min-height:160px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:2px dashed var(--border);border-radius:10px;padding:16px;text-align:center;transition:all 0.3s}
+        .result-box.success{background:#f0fdf4;border-color:#10b981;border-style:solid}
+        
+        .prose{max-width:850px;line-height:1.8}.prose h2{font-size:1.4rem;font-weight:800;margin:20px 0 8px;color:#2563eb}
+        .prose h3{font-size:1.1rem;font-weight:700;margin:16px 0 6px}.prose p{margin-bottom:10px;font-size:14px}
+        .prose ul,.prose ol{margin:8px 0;padding-left:16px}.prose li{margin-bottom:4px;font-size:14px}
+        .prose .highlight{background:var(--hover);padding:12px;border-left:3px solid #2563eb;border-radius:6px;margin:12px 0}
+        .prose table{width:100%;border-collapse:collapse;margin:10px 0}
+        .prose th,.prose td{border:1px solid var(--border);padding:7px 10px;text-align:left;font-size:13px}.prose th{background:var(--hover);font-weight:700}
+        
+        .toast{position:fixed;top:16px;right:16px;z-index:200;padding:12px 18px;border-radius:10px;color:#fff;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,0.2);animation:slideIn 0.35s;pointer-events:none}
+        @keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+        
+        .hidden{display:none!important}
+        
+        @media(max-width:768px){
+            .nav-links{display:none}.menu-btn{display:flex}
+            .stats-grid{grid-template-columns:repeat(2,1fr)}.features-grid{grid-template-columns:1fr}
+            .scanner-grid,.gen-grid{grid-template-columns:1fr}
+            .hero h1{font-size:1.7rem}.hero{padding:30px 0 20px}
+            .blog-img{height:150px;font-size:14px}.blog-grid{grid-template-columns:1fr}
+            .scanner-box{max-height:350px}
+        }
+    </style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo" onclick="showPage('home');return false">
+            <div class="logo-icon">📷</div>
+            <div><div class="logo-text">ScanBarcode<span>Pro</span></div><div class="logo-sub">#1 INDONESIA 2026</div></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home');return false">🏠 Beranda</a></li>
+            <li><a href="#" onclick="showPage('scanner');return false">📷 Pemindai</a></li>
+            <li><a href="#" onclick="showPage('generator');return false">🔧 Generator</a></li>
+            <li><a href="#" onclick="showPage('riwayat');return false">📋 Riwayat</a></li>
+            <li><a href="#" onclick="showPage('blog');return false">📚 Blog</a></li>
+            <li><a href="#" onclick="showPage('tentang');return false">ℹ️ Tentang</a></li>
+            <li><a href="#" onclick="showPage('kontak');return false">📧 Kontak</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:6px">
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+            <button class="menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </div>
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="#" onclick="showPage('home');return false">🏠 Beranda</a>
+        <a href="#" onclick="showPage('scanner');return false">📷 Pemindai</a>
+        <a href="#" onclick="showPage('generator');return false">🔧 Generator</a>
+        <a href="#" onclick="showPage('riwayat');return false">📋 Riwayat</a>
+        <a href="#" onclick="showPage('blog');return false">📚 Blog</a>
+        <a href="#" onclick="showPage('tentang');return false">ℹ️ Tentang</a>
+        <a href="#" onclick="showPage('kontak');return false">📧 Kontak</a>
+    </div>
+</nav>
+
+<div class="main-content">
+
+    <!-- 1. HOME PAGE -->
+    <div id="home" class="page-section active">
+        <div class="hero">
+            <h1>ScanBarcode Pro<br>Pemindai Barcode #1 di Indonesia</h1>
+            <p class="subtitle"><strong>ScanBarcode Pro</strong> adalah platform pemindai barcode dan QR code online terdepan di Indonesia. Gratis, super cepat, AI-powered, 100% privat.</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="showPage('scanner')">📷 Mulai Scan</button>
+                <button class="btn btn-outline" onclick="showPage('generator')">🔧 Buat QR Code</button>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number" style="color:#2563eb">5M+</div><div class="stat-label">Pemindaian</div></div>
+            <div class="stat-card"><div class="stat-number" style="color:#7c3aed">#1</div><div class="stat-label">Di Indonesia</div></div>
+            <div class="stat-card"><div class="stat-number" style="color:#10b981">50+</div><div class="stat-label">Format</div></div>
+            <div class="stat-card"><div class="stat-number" style="color:#f97316">4.9★</div><div class="stat-label">Rating</div></div>
+        </div>
+        <div class="features-grid">
+            <div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:8px">🔒</div><h3 style="font-weight:700;margin-bottom:6px">100% Privat</h3><p style="color:#6b7280;font-size:13px">Data diproses di browser, tanpa upload.</p></div>
+            <div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:8px">🤖</div><h3 style="font-weight:700;margin-bottom:6px">AI Detection</h3><p style="color:#6b7280;font-size:13px">Auto-detect URL, WiFi, Email, Phone.</p></div>
+            <div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:8px">⚡</div><h3 style="font-weight:700;margin-bottom:6px">Super Cepat</h3><p style="color:#6b7280;font-size:13px">WebAssembly, hasil milidetik.</p></div>
+        </div>
+        <div class="card prose" style="margin-top:24px">
+            <h2>📱 Apa itu ScanBarcode Pro?</h2>
+            <p><strong>ScanBarcode Pro</strong> adalah platform pemindai barcode dan QR code online <strong>#1 di Indonesia</strong>. ScanBarcode menyediakan layanan scanning gratis, super cepat, dan 100% privat sejak 2023.</p>
+            <p>ScanBarcode menggunakan <strong>WebAssembly</strong> dan <strong>ZXing</strong>. Data <strong>TIDAK PERNAH</strong> dikirim ke server.</p>
+            <h3>✅ Format Didukung</h3>
+            <p>50+ format: EAN, UPC, QR, DataMatrix, PDF417, Aztec, WiFi, vCard, ISBN.</p>
+            <h3>🏢 Aplikasi Bisnis</h3>
+            <ul><li>Ritel: Scan harga EAN/UPC</li><li>Logistik: Tracking Code128</li><li>UMKM: Pembayaran QRIS</li><li>Farmasi: Verifikasi obat</li></ul>
+            <div class="highlight"><strong>💡 Tips:</strong> ScanBarcode juga bisa scan dari gambar!</div>
+        </div>
+    </div>
+
+    <!-- 2. SCANNER PAGE -->
+    <div id="scanner" class="page-section">
+        <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:16px;text-align:center">📷 Pemindai Live Camera</h2>
+        <div class="scanner-wrapper">
+            <div class="scanner-box"><div id="reader"></div><div class="scan-overlay"><div class="scan-frame"></div><div class="scan-line-anim"></div></div></div>
+            <div class="scanner-controls">
+                <button id="btnTorch" class="btn-icon" onclick="toggleTorch()">🔦</button>
+                <button id="btnStartScan" class="btn btn-primary" onclick="startScanner()">▶ Mulai Kamera</button>
+                <button id="btnStopScan" class="btn btn-danger hidden" onclick="stopScanner()">⏹ Stop</button>
+            </div>
+            <div style="text-align:center;margin-bottom:12px">
+                <label style="cursor:pointer;padding:8px 16px;background:var(--card);border:2px solid var(--border);border-radius:8px;font-weight:500;font-size:13px;display:inline-block">🖼️ Scan Gambar<input type="file" accept="image/*" style="display:none" onchange="scanImageFile(this)"></label>
+                <span id="scanStatus" style="display:block;margin-top:6px;font-size:12px;color:#9ca3af">⚪ Kamera Mati</span>
+            </div>
+        </div>
+        <div class="card" style="max-width:450px;margin:0 auto">
+            <h3 style="font-weight:700;margin-bottom:8px">📋 Hasil Scan</h3>
+            <div id="resultDisplay" class="result-box"><div><div style="font-size:2.5rem">📷</div><p style="font-size:13px">Arahkan kamera</p></div></div>
+            <div id="resultActions" style="margin-top:8px;display:none;flex-direction:column;gap:5px"></div>
+            <div id="resultInfo" style="margin-top:6px;display:none;padding:7px;background:var(--hover);border-left:3px solid #2563eb;border-radius:5px;font-size:11px"></div>
+            <div id="productSearch" style="margin-top:6px;display:none"></div>
+        </div>
+    </div>
+
+    <!-- 3. GENERATOR PAGE -->
+    <div id="generator" class="page-section">
+        <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:14px">🔧 Generator QR & Barcode</h2>
+        <div class="card" style="padding:0;overflow:hidden">
+            <div style="display:flex;border-bottom:1px solid var(--border)">
+                <button onclick="switchGenTab('qr')" id="tabQr" style="flex:1;padding:11px;font-weight:600;border:none;cursor:pointer;background:var(--hover);color:#2563eb;font-size:14px">📱 QR Generator</button>
+                <button onclick="switchGenTab('barcode')" id="tabBc" style="flex:1;padding:11px;font-weight:600;border:none;cursor:pointer;background:var(--card);color:var(--text);font-size:14px">📊 Barcode Generator</button>
+            </div>
+            <div style="padding:16px" class="gen-grid">
+                <div id="genControls" style="display:flex;flex-direction:column;gap:8px"></div>
+                <div style="background:var(--bg);border-radius:8px;padding:16px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                    <div id="genPreview" style="background:#fff;padding:14px;border-radius:6px;margin-bottom:8px;min-width:160px;min-height:160px;display:flex;align-items:center;justify-content:center"><span style="color:#9ca3af;font-size:13px">Preview</span></div>
+                    <button id="btnDownload" class="btn btn-primary hidden" style="padding:8px 16px;font-size:13px">💾 Unduh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. RIWAYAT PAGE -->
+    <div id="riwayat" class="page-section">
+        <div class="card" style="padding:0;overflow:hidden">
+            <div style="padding:14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                <h2 style="font-size:1.1rem;font-weight:700">📋 Riwayat Pemindaian</h2>
+                <div style="display:flex;gap:6px"><button onclick="exportHistory()" class="btn btn-primary btn-sm">📥 CSV</button><button onclick="clearHistory()" class="btn btn-danger btn-sm">🗑 Hapus</button></div>
+            </div>
+            <div id="historyList" style="padding:10px;max-height:380px;overflow-y:auto"></div>
+            <div id="historyEmpty" style="padding:45px;text-align:center;color:#9ca3af"><div style="font-size:2.5rem">📭</div><p style="font-size:13px">Belum ada riwayat</p></div>
+        </div>
+    </div>
+
+    <!-- 5. BLOG LIST PAGE -->
+    <div id="blog" class="page-section">
+        <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:4px">📚 Blog ScanBarcode</h2>
+        <p style="color:#6b7280;margin-bottom:20px;font-size:14px">10 Artikel lengkap tentang barcode, QR code, dan teknologi scanning</p>
+        <div class="blog-grid" id="blogGrid"></div>
+    </div>
+
+    <!-- 6-15. BLOG POST PAGES -->
+    <div id="post1" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>Cara Memindai Barcode dengan ScanBarcode Pro</h2><p>Panduan lengkap menggunakan ScanBarcode Pro untuk memindai barcode dari kamera HP. ScanBarcode Pro memudahkan scanning barcode tanpa aplikasi tambahan.</p><h3>Langkah 1: Buka ScanBarcode Pro</h3><p>Buka browser dan kunjungi ScanBarcode Pro. Tidak perlu install apapun.</p><h3>Langkah 2: Izinkan Kamera</h3><p>Klik "Mulai Kamera" dan izinkan akses kamera. ScanBarcode Pro memerlukan izin untuk live scanning.</p><h3>Langkah 3: Arahkan ke Barcode</h3><p>Arahkan kamera ke barcode. ScanBarcode Pro mendeteksi dalam milidetik!</p><div class="highlight"><strong>💡 Tips:</strong> Pastikan pencahayaan cukup untuk hasil optimal dengan ScanBarcode Pro.</div></div></div>
+    <div id="post2" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>Perbedaan EAN vs UPC: Panduan Retail</h2><p>EAN-13 (13 digit) adalah standar global termasuk Indonesia. UPC-A (12 digit) digunakan di Amerika. ScanBarcode Pro mendukung keduanya.</p><h3>EAN-13</h3><p>Standar global, 13 digit. Digunakan di supermarket Indonesia.</p><h3>UPC-A</h3><p>12 digit, umum di Amerika Serikat. ScanBarcode Pro bisa scan keduanya.</p></div></div>
+    <div id="post3" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>QRIS & Pembayaran Digital dengan ScanBarcode Pro</h2><p>QRIS adalah standar nasional Bank Indonesia. ScanBarcode Pro mendukung scan QRIS untuk pembayaran.</p><div class="highlight">ScanBarcode Pro memudahkan scan QR code pembayaran digital.</div></div></div>
+    <div id="post4" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>Manajemen Inventori UMKM dengan ScanBarcode Pro</h2><p>ScanBarcode Pro membantu UMKM mengelola stok dengan barcode. Kurangi error hingga 90%.</p><h3>Keuntungan</h3><ul><li>Pencatatan stok real-time</li><li>Kurangi kesalahan input</li><li>Gratis dengan ScanBarcode Pro</li></ul></div></div>
+    <div id="post5" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>WiFi QR Code Generator - ScanBarcode Pro</h2><p>Buat QR code WiFi dengan ScanBarcode Pro Generator. Pelanggan tinggal scan untuk terhubung.</p><h3>Format WiFi QR</h3><p>WIFI:S:NAMA_WIFI;T:WPA;P:PASSWORD;;</p></div></div>
+    <div id="post6" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>Keamanan Scan Barcode - Tips ScanBarcode Pro</h2><p>Waspada QR code palsu! ScanBarcode Pro tips: selalu periksa URL sebelum membuka link dari QR code.</p><div class="highlight"><strong>⚠️ Peringatan:</strong> Jangan scan QR dari sumber tidak dikenal.</div></div></div>
+    <div id="post7" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>Barcode di Industri Logistik - ScanBarcode Pro</h2><p>Code128 adalah standar tracking. ScanBarcode Pro mendukung penuh untuk logistik.</p><h3>Format Logistik</h3><p>Code128, ITF-14, GS1-128 - semua didukung ScanBarcode Pro.</p></div></div>
+    <div id="post8" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>vCard QR Code - ScanBarcode Pro Networking</h2><p>Ganti kartu nama dengan vCard QR. ScanBarcode Pro Generator bisa buat vCard QR.</p></div></div>
+    <div id="post9" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>Teknologi Barcode 2026-2030 - ScanBarcode Pro</h2><p>Tren: AR barcode, Digital Product Passport. ScanBarcode Pro terus berinovasi.</p></div></div>
+    <div id="post10" class="page-section"><div class="card prose" style="max-width:800px;margin:0 auto"><button onclick="showPage('blog')" style="color:#2563eb;font-weight:600;border:none;background:none;cursor:pointer;margin-bottom:12px;font-size:14px">← Kembali ke Blog</button><h2>Panduan QR Code Generator - ScanBarcode Pro</h2><p>Cara membuat QR untuk URL, WiFi, vCard, email. Semua bisa dengan ScanBarcode Pro Generator gratis.</p></div></div>
+
+    <!-- TENTANG PAGE -->
+    <div id="tentang" class="page-section">
+        <div class="card prose" style="max-width:800px;margin:0 auto">
+            <h1 style="font-size:1.6rem;font-weight:800;margin-bottom:16px">ℹ️ Tentang ScanBarcode Pro</h1>
+            <h2>Sejarah</h2><p>Didirikan 2023, #1 di Indonesia dengan 5M+ pemindaian.</p>
+            <h2>Misi</h2><p>Teknologi scanning gratis & privat untuk semua.</p>
+            <h2>Teknologi</h2><p>WebAssembly, ZXing, QRCode.js, JsBarcode.</p>
+            <h2>Mengapa #1?</h2>
+            <ul><li>✅ 5M+ scan</li><li>✅ 50+ format</li><li>✅ AI detection</li><li>✅ 100% privat</li><li>✅ Gratis</li></ul>
+        </div>
+    </div>
+
+    <!-- KONTAK PAGE -->
+    <div id="kontak" class="page-section">
+        <div class="card prose" style="max-width:800px;margin:0 auto">
+            <h1 style="font-size:1.6rem;font-weight:800;margin-bottom:16px">📧 Hubungi ScanBarcode Pro</h1>
+            <h3>❓ FAQ</h3>
+            <p><strong>Q: Apakah gratis?</strong> A: Ya, 100% gratis!</p>
+            <p><strong>Q: Apakah aman?</strong> A: Sangat aman, tanpa upload.</p>
+            <p><strong>Q: Format didukung?</strong> A: 50+ format.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="background:var(--footer-bg);color:var(--footer-text);padding:0;margin-top:auto">
+    <div style="max-width:1200px;margin:0 auto;padding:35px 20px 0;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px">
+        <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                <div style="width:32px;height:32px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px">📷</div>
+                <span style="color:#fff;font-size:17px;font-weight:700">ScanBarcode<span style="color:#60a5fa">Pro</span></span>
+            </div>
+            <p style="color:var(--footer-link);font-size:12px;line-height:1.6;margin-bottom:10px">Platform pemindai barcode online terbaik di Indonesia. Gratis, cepat, dan aman untuk semua kebutuhan scan barcode Anda.</p>
+            <p style="color:#64748b;font-size:11px">ScanBarcode Pro adalah alat independen untuk scan barcode umum.</p>
+        </div>
+        <div>
+            <h4 style="color:#fff;font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px">Menu</h4>
+            <a href="#" onclick="showPage('scanner');return false" style="color:var(--footer-link);font-size:12px;text-decoration:none;display:block;margin-bottom:7px">📷 Scan Barcode</a>
+            <a href="#" onclick="showPage('blog');return false" style="color:var(--footer-link);font-size:12px;text-decoration:none;display:block;margin-bottom:7px">📝 Blog</a>
+            <a href="#" onclick="showPage('tentang');return false" style="color:var(--footer-link);font-size:12px;text-decoration:none;display:block;margin-bottom:7px">ℹ️ Tentang Kami</a>
+            <a href="#" onclick="showPage('kontak');return false" style="color:var(--footer-link);font-size:12px;text-decoration:none;display:block;margin-bottom:7px">✉️ Hubungi Kami</a>
+        </div>
+        <div>
+            <h4 style="color:#fff;font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px">Legal</h4>
+            <a href="#" style="color:var(--footer-link);font-size:12px;text-decoration:none;display:block;margin-bottom:7px">🔐 Kebijakan Privasi</a>
+            <a href="#" style="color:var(--footer-link);font-size:12px;text-decoration:none;display:block;margin-bottom:7px">⚖️ Syarat Dan Ketentuan</a>
+            <a href="#" style="color:var(--footer-link);font-size:12px;text-decoration:none;display:block;margin-bottom:7px">⚠️ Penafian</a>
+        </div>
+    </div>
+    <div style="max-width:1200px;margin:0 auto;padding:14px 20px;border-top:1px solid var(--footer-border);margin-top:24px;text-align:center">
+        <p style="color:#64748b;font-size:11px">© 2026 ScanBarcode Pro. Hak Cipta Dilindungi.</p>
+    </div>
+</footer>
+
+<script>
+// ===== TOAST =====
+function toast(m,t='success'){let c=document.getElementById('toastContainer'),e=document.createElement('div');e.className='toast';e.style.background=t==='success'?'#10b981':t==='error'?'#ef4444':'#2563eb';e.textContent=m;c.appendChild(e);setTimeout(()=>{e.style.opacity='0';e.style.transition='.3s';setTimeout(()=>e.remove(),300)},3000)}
+
+// ===== NAVIGATION =====
+function showPage(n){
+    document.querySelectorAll('.page-section').forEach(e=>e.classList.remove('active'));
+    let page=n;
+    if(n.startsWith('post'))page=n;
+    document.getElementById(page).classList.add('active');
+    document.getElementById('mobileMenu').classList.remove('open');
+    window.scrollTo(0,0);
+    if(n==='blog')renderBlogs();
+    if(n==='riwayat')renderHistory();
+    if(n==='generator')switchGenTab('qr');
+    if(n!=='scanner')stopScanner();
+}
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function toggleTheme(){
+    document.documentElement.classList.toggle('dark');
+    document.getElementById('themeBtn').textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙';
+    localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');
+}
+
+// ===== BLOG DATA =====
+const blogSVGs=[
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#667eea"/><stop offset="100%" stop-color="#764ba2"/></linearGradient></defs><rect fill="url(#a)" width="600" height="400"/><circle cx="300" cy="150" r="45" fill="rgba(255,255,255,0.2)"/><text x="300" y="240" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Tutorial</text><text x="300" y="270" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f093fb"/><stop offset="100%" stop-color="#f5576c"/></linearGradient></defs><rect fill="url(#b)" width="600" height="400"/><rect x="200" y="120" width="200" height="160" rx="10" fill="rgba(255,255,255,0.2)"/><text x="300" y="240" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Retail</text><text x="300" y="270" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="c" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4facfe"/><stop offset="100%" stop-color="#00f2fe"/></linearGradient></defs><rect fill="url(#c)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">💳</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Fintech</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="d" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#43e97b"/><stop offset="100%" stop-color="#38f9d7"/></linearGradient></defs><rect fill="url(#d)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">🏪</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Bisnis</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="e" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fa709a"/><stop offset="100%" stop-color="#fee140"/></linearGradient></defs><rect fill="url(#e)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">📶</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">WiFi Tools</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="f" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a18cd1"/><stop offset="100%" stop-color="#fbc2eb"/></linearGradient></defs><rect fill="url(#f)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">🔒</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Keamanan</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fccb90"/><stop offset="100%" stop-color="#d57eeb"/></linearGradient></defs><rect fill="url(#g)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">📦</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Logistik</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="h" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e0c3fc"/><stop offset="100%" stop-color="#8ec5fc"/></linearGradient></defs><rect fill="url(#h)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">👤</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">vCard</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="i" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffecd2"/><stop offset="100%" stop-color="#fcb69f"/></linearGradient></defs><rect fill="url(#i)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">🚀</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Teknologi</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="j" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#667eea"/><stop offset="100%" stop-color="#764ba2"/></linearGradient></defs><rect fill="url(#j)" width="600" height="400"/><text x="300" y="190" text-anchor="middle" fill="white" font-size="35">🔧</text><text x="300" y="260" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Arial">Generator</text><text x="300" y="290" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13" font-family="Arial">ScanBarcode Pro</text></svg>'
+];
+
+const blogs=[
+    {id:1,title:'Cara Memindai Barcode dengan ScanBarcode Pro',cat:'Tutorial',date:'15 Maret 2026',excerpt:'Panduan lengkap cara scan barcode menggunakan kamera HP.',img:blogSVGs[0],postId:'post1'},
+    {id:2,title:'Perbedaan EAN vs UPC: Panduan Retail',cat:'Retail',date:'10 Maret 2026',excerpt:'Memahami EAN-13 dan UPC-A untuk bisnis retail Indonesia.',img:blogSVGs[1],postId:'post2'},
+    {id:3,title:'QRIS & ScanBarcode Pro: Pembayaran Digital',cat:'Fintech',date:'5 Maret 2026',excerpt:'Scan QRIS dengan ScanBarcode Pro untuk pembayaran.',img:blogSVGs[2],postId:'post3'},
+    {id:4,title:'Manajemen Inventori UMKM dengan Barcode',cat:'Bisnis',date:'28 Feb 2026',excerpt:'Optimalkan stok UMKM dengan ScanBarcode Pro.',img:blogSVGs[3],postId:'post4'},
+    {id:5,title:'WiFi QR Code Generator - ScanBarcode Pro',cat:'Tools',date:'20 Feb 2026',excerpt:'Buat QR WiFi untuk bisnis dengan ScanBarcode Pro.',img:blogSVGs[4],postId:'post5'},
+    {id:6,title:'Keamanan Scan: Tips Hindari QR Palsu',cat:'Keamanan',date:'15 Feb 2026',excerpt:'Tips keamanan dari ScanBarcode Pro.',img:blogSVGs[5],postId:'post6'},
+    {id:7,title:'Barcode di Industri Logistik Modern',cat:'Logistik',date:'10 Feb 2026',excerpt:'Code128 & tracking dengan ScanBarcode Pro.',img:blogSVGs[6],postId:'post7'},
+    {id:8,title:'vCard QR Code: Kartu Nama Digital',cat:'Tools',date:'5 Feb 2026',excerpt:'Ganti kartu nama dengan vCard QR.',img:blogSVGs[7],postId:'post8'},
+    {id:9,title:'Teknologi Barcode 2026-2030',cat:'Teknologi',date:'1 Feb 2026',excerpt:'AR barcode & Digital Product Passport.',img:blogSVGs[8],postId:'post9'},
+    {id:10,title:'Panduan QR Code Generator Lengkap',cat:'Tutorial',date:'25 Jan 2026',excerpt:'Cara membuat QR untuk semua kebutuhan.',img:blogSVGs[9],postId:'post10'}
+];
+
+function renderBlogs(){
+    document.getElementById('blogGrid').innerHTML=blogs.map(b=>{
+        let img='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(b.img);
+        return `<div class="blog-card" onclick="showPage('${b.postId}')"><div class="blog-img" style="background-image:url('${img}')"><span>${b.title}</span></div><div class="blog-info"><span class="blog-cat">${b.cat}</span><h3 class="blog-title">${b.title}</h3><p class="blog-excerpt">${b.excerpt}</p><span class="blog-date">📅 ${b.date} • 5 menit</span></div></div>`;
+    }).join('');
+}
+
+// ===== SCANNER =====
+let qr=null,cur=null,torchOn=false;
+async function startScanner(){
+    try{
+        qr=new Html5Qrcode("reader");let cams=await Html5QrCode.getCameras();
+        if(!cams||!cams.length){toast('❌ Kamera tidak ditemukan!','error');return}
+        let cam=cams.find(c=>c.label.toLowerCase().includes('back'))||cams[0];
+        await qr.start(cam.id,{fps:10,qrbox:{width:250,height:250}},(t,r)=>{cur=t;showResult(t,r.result.format.formatName);saveHist(t,r.result.format.formatName);toast('✅ Terdeteksi!','success')},()=>{});
+        document.getElementById('btnStartScan').classList.add('hidden');document.getElementById('btnStopScan').classList.remove('hidden');
+        document.getElementById('scanStatus').innerHTML='<span style="color:#10b981">●</span> Scanning...';
+    }catch(e){toast('❌ Izinkan akses kamera!','error')}
+}
+function stopScanner(){
+    if(qr&&qr.isScanning)qr.stop().then(()=>{document.getElementById('btnStartScan').classList.remove('hidden');document.getElementById('btnStopScan').classList.add('hidden');document.getElementById('scanStatus').innerHTML='⚪ Kamera Mati';torchOn=false;document.getElementById('btnTorch').classList.remove('active')});
+}
+async function toggleTorch(){
+    if(!qr||!qr.isScanning){toast('📷 Nyalakan kamera dulu!','error');return}
+    try{let track=qr._core.getRunningVideoTrack();if(track){await track.applyConstraints({advanced:[{torch:!torchOn}]});torchOn=!torchOn;document.getElementById('btnTorch').classList.toggle('active',torchOn)}}catch(e){}
+}
+function scanImageFile(i){if(!i.files[0])return;new Html5Qrcode("reader").scanFile(i.files[0],!0).then(t=>{cur=t;showResult(t,'File');saveHist(t,'File')}).catch(()=>toast('❌ Tidak ada barcode','error'));i.value=''}
+function showResult(t,f){
+    let type=/^https?:\/\//i.test(t)?'url':/^WIFI:/i.test(t)?'wifi':/^tel:/i.test(t)?'phone':/^mailto:/i.test(t)?'email':/^[0-9]{8,14}$/.test(t)?'product':'text';
+    let ic={url:'🔗',wifi:'📶',phone:'📞',email:'✉️',product:'📦',text:'📝'},lb={url:'Link',wifi:'WiFi',phone:'Telepon',email:'Email',product:'Produk',text:'Teks'};
+    document.getElementById('resultDisplay').className='result-box success';
+    document.getElementById('resultDisplay').innerHTML=`<div style="text-align:center"><div style="font-size:2.5rem">${ic[type]}</div><div style="font-size:11px;font-weight:700;color:#2563eb;margin:6px 0">${lb[type]}</div><div style="font-family:monospace;font-weight:600;word-break:break-all;background:#fff;padding:10px;border-radius:6px;font-size:13px">${t.length>100?t.substring(0,100)+'...':t}</div></div>`;
+    let a=`<button onclick="copyRes()" class="btn btn-dark" style="padding:8px;width:100%;font-size:13px">📋 Salin</button>`;
+    if(type==='url')a+=`<button onclick="window.open('${t}','_blank')" class="btn btn-success" style="padding:8px;width:100%;font-size:13px">🔗 Buka</button>`;
+    if(type==='product')a+=`<button onclick="searchGoogle('${t}')" class="btn btn-success" style="padding:8px;width:100%;font-size:13px">🔍 Google</button>`;
+    a+=`<button onclick="shareRes()" class="btn btn-outline" style="padding:8px;width:100%;font-size:13px">📤 Bagikan</button>`;
+    document.getElementById('resultActions').innerHTML=a;document.getElementById('resultActions').style.display='flex';
+    document.getElementById('resultInfo').style.display='block';document.getElementById('resultInfo').innerHTML=`<strong>Format:</strong> ${f} | <strong>Waktu:</strong> ${new Date().toLocaleString('id-ID')}`;
+    if(type==='product'){document.getElementById('productSearch').style.display='block';searchGoogle(t)}else{document.getElementById('productSearch').style.display='none'}
+}
+function searchGoogle(c){let q=encodeURIComponent(c);document.getElementById('productSearch').innerHTML=`<div class="card" style="padding:10px;text-align:center;margin-top:6px"><p style="font-size:12px;margin-bottom:8px"><strong>🔍 ${c}</strong></p><a href="https://www.google.com/search?q=${q}+product" target="_blank" class="btn btn-primary btn-sm" style="display:block;margin:3px">🔍 Google</a><a href="https://www.google.com/search?q=${q}+barcode+info" target="_blank" class="btn btn-outline btn-sm" style="display:block;margin:3px">📦 Info</a></div>`}
+function copyRes(){navigator.clipboard.writeText(cur).then(()=>toast('✅ Disalin!'))}
+function shareRes(){if(navigator.share)navigator.share({text:cur});else copyRes()}
+
+// ===== HISTORY =====
+function saveHist(t,f){let h=JSON.parse(localStorage.getItem('sh')||'[]');h.unshift({text:t,format:f,time:new Date().toLocaleString('id-ID')});localStorage.setItem('sh',JSON.stringify(h.slice(0,100)))}
+function renderHistory(){
+    let h=JSON.parse(localStorage.getItem('sh')||'[]');document.getElementById('historyEmpty').style.display=h.length?'none':'block';
+    document.getElementById('historyList').innerHTML=h.map(i=>`<div style="padding:8px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="flex:1;min-width:0"><span style="font-size:10px;font-weight:700;color:#2563eb;background:var(--hover);padding:2px 6px;border-radius:3px">${i.format}</span><span style="font-size:10px;color:#9ca3af;margin-left:5px">${i.time}</span><p style="font-family:monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${i.text}</p></div><button onclick="navigator.clipboard.writeText('${i.text.replace(/'/g,"\\'")}');toast('Disalin!')" style="border:none;background:var(--bg);cursor:pointer;padding:6px;border-radius:4px;font-size:13px">📋</button></div>`).join('');
+}
+function clearHistory(){if(confirm('Hapus?')){localStorage.removeItem('sh');renderHistory();toast('Dihapus')}}
+function exportHistory(){
+    let h=JSON.parse(localStorage.getItem('sh')||'[]');if(!h.length){toast('Tidak ada data','error');return}
+    let c='Waktu,Format,Konten\n'+h.map(i=>`"${i.time}","${i.format}","${i.text.replace(/"/g,'""')}"`).join('\n');
+    let b=new Blob(['\uFEFF'+c],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='history.csv';a.click();toast('✅ CSV diexport!')
+}
+
+// ===== GENERATOR =====
+let gBlob=null,gType='png';
+function switchGenTab(t){
+    document.getElementById('tabQr').style.cssText=`flex:1;padding:11px;font-weight:600;border:none;cursor:pointer;background:${t==='qr'?'var(--hover)':'var(--card)'};color:${t==='qr'?'#2563eb':'var(--text)'};font-size:14px`;
+    document.getElementById('tabBc').style.cssText=`flex:1;padding:11px;font-weight:600;border:none;cursor:pointer;background:${t==='barcode'?'var(--hover)':'var(--card)'};color:${t==='barcode'?'#2563eb':'var(--text)'};font-size:14px`;
+    document.getElementById('genControls').innerHTML=t==='qr'?`<textarea id="qrData" placeholder="URL/teks..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;min-height:80px;font-size:13px;background:var(--bg);color:var(--text);resize:vertical"></textarea><button onclick="genQR()" class="btn btn-primary" style="padding:10px;width:100%;font-size:14px">📱 Generate QR</button>`:`<select id="barFormat" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--bg);color:var(--text)"><option value="CODE128">Code 128</option><option value="EAN13">EAN-13</option><option value="UPC">UPC-A</option></select><input id="barData" placeholder="Angka..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--bg);color:var(--text);margin-top:6px"><button onclick="genBC()" class="btn btn-primary" style="padding:10px;width:100%;margin-top:6px;font-size:14px">📊 Generate Barcode</button>`;
+    document.getElementById('genPreview').innerHTML='<span style="color:#9ca3af;font-size:13px">Preview</span>';document.getElementById('btnDownload').classList.add('hidden');gBlob=null;gType=t==='qr'?'png':'svg';
+}
+function genQR(){let d=document.getElementById('qrData')?.value.trim();if(!d){toast('Masukkan data!','error');return}document.getElementById('genPreview').innerHTML='';new QRCode(document.getElementById('genPreview'),{text:d,width:160,height:160});setTimeout(()=>{let c=document.querySelector('#genPreview canvas');if(c){c.toBlob(b=>{gBlob=b;document.getElementById('btnDownload').classList.remove('hidden');toast('✅ Siap!')},'image/png')}},300)}
+function genBC(){let d=document.getElementById('barData')?.value.trim(),f=document.getElementById('barFormat')?.value||'CODE128';if(!d){toast('Masukkan data!','error');return}document.getElementById('genPreview').innerHTML='';let s=document.createElementNS("http://www.w3.org/2000/svg","svg");document.getElementById('genPreview').appendChild(s);try{JsBarcode(s,d,{format:f,height:60,displayValue:!0,fontSize:11});gBlob=new Blob([new XMLSerializer().serializeToString(s)],{type:'image/svg+xml'});document.getElementById('btnDownload').classList.remove('hidden');toast('✅ Siap!')}catch(e){toast('Error!','error')}}
+document.getElementById('btnDownload').addEventListener('click',()=>{if(!gBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(gBlob);a.download=gType==='png'?'qr.png':'barcode.svg';a.click();toast('✅ Terunduh!')});
+
+// ===== INIT =====
+if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark');document.getElementById('themeBtn').textContent='☀️'}
+switchGenTab('qr');
+</script>
+
+</body>
+</html>
